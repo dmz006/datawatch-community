@@ -60,6 +60,17 @@ def check_required_fields(data, required, path):
             fail(path, f"required field '{field}' is empty")
 
 
+def validate_links():
+    for top in ("skills", "plugins"):
+        top_path = os.path.join(ROOT, top)
+        paths = [top_path]
+        for parent, dirs, files in os.walk(top_path):
+            paths += [os.path.join(parent, name) for name in sorted(dirs + files)]
+        for path in paths:
+            if os.path.islink(path):
+                fail(os.path.relpath(path, ROOT), "symlinks are not allowed in a skill or plugin")
+
+
 def validate_skills():
     skills_dir = os.path.join(ROOT, "skills")
     if not os.path.isdir(skills_dir):
@@ -144,6 +155,7 @@ def validate_plugins():
 
 
 def main():
+    validate_links()
     validate_skills()
     validate_plugins()
     if errors:

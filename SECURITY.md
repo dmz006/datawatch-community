@@ -55,7 +55,7 @@ report doesn't disclose an exploitable submission.
 
 `.github/workflows/validate.yml` validates schema only — required manifest
 fields, name/category consistency, that a plugin's `entry` script exists and
-is executable. It does **not** scan for malicious behavior, secrets, or
+is executable, and that `skills/` and `plugins/` hold no symlinks. It does **not** scan for malicious behavior, secrets, or
 supply-chain risk; that stays a human review responsibility per
 [CONTRIBUTING.md](CONTRIBUTING.md)'s review criteria. Don't treat a passing
 CI check as a safety guarantee.
